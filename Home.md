@@ -21,3 +21,7 @@ Run tests within your IDE as appropriate for the tool. Note you will need to exp
 AWS_ACCESS_KEY_ID=test_aws_access_key_id
 AWS_SECRET_ACCESS_KEY=test_aws_secret_access_key
 ```
+
+For example, in IntelliJ you can edit the run configuration and set environment variables.
+
+[[intellij-test-config.png]]
