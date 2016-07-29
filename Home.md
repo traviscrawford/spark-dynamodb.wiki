@@ -14,3 +14,10 @@ Run tests as usual from the command-line with maven:
 ```bash
 mvn test
 ```
+
+Run tests within your IDE as appropriate for the tool. Note you will need to export the following two environment variables in your run configuration for tests to pass.
+
+```bash
+AWS_ACCESS_KEY_ID=test_aws_access_key_id
+AWS_SECRET_ACCESS_KEY=test_aws_secret_access_key
+```
