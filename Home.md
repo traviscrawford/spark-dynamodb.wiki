@@ -6,6 +6,7 @@
   - [Setup a local DynamoDB server](#setup-a-local-dynamodb-server)
   - [Run Tests](#run-tests)
   - [Run/debug tests in your IDE](#rundebug-tests-in-your-ide)
+- [How To Release](#how-to-release)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -38,3 +39,37 @@ AWS_SECRET_ACCESS_KEY=test_aws_secret_access_key
 For example, in IntelliJ you can edit the run configuration and set environment variables.
 
 [[intellij-test-config.png]]
+
+
+# How To Release
+
+This library is published to [Maven Central](http://search.maven.org/) so other can
+easily depend on it.
+
+To release, there are a number of prerequisites:
+
+* You need permissions to publish artifacts -
+  see [OSSRH-24019](https://issues.sonatype.org/browse/OSSRH-24019).
+* You need GPG setup to sign artifacts.
+  [GPGTools](https://gpgtools.org/) might be useful for managing your keys.
+
+First, prepare the release. This will build and sign the deploy artifacts.
+
+```
+mvn release:clean release:prepare
+```
+
+If preparing the release looks good you can release to the Sonatype OSS repo,
+which is mirrored by Maven Central.
+
+```
+mvn release:perform
+```
+
+If the release was successful, push the local changes that maven made during
+the release to GitHub.
+
+```
+git push
+git push --tags
+```
