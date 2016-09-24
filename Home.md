@@ -5,6 +5,7 @@
 - [Testing](#testing)
   - [Setup a local DynamoDB server](#setup-a-local-dynamodb-server)
   - [Run Tests](#run-tests)
+  - [Install Snapshots Locally without tests/signing](#install-snapshots-locally-without-testssigning)
   - [Run/debug tests in your IDE](#rundebug-tests-in-your-ide)
 - [How To Release](#how-to-release)
 
@@ -26,6 +27,15 @@ Run tests as usual from the command-line with maven:
 
 ```bash
 mvn test
+```
+
+## Install Snapshots Locally without tests/signing
+
+When integration testing it may be useful to install in your local maven repository without running
+tests or signing the artifacts. You can do this with:
+
+```bash
+mvn install -DskipTests -Dgpg.skip
 ```
 
 ## Run/debug tests in your IDE
