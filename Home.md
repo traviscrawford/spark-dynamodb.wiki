@@ -3,7 +3,6 @@
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [Testing](#testing)
-  - [Setup a local DynamoDB server](#setup-a-local-dynamodb-server)
   - [Run Tests](#run-tests)
   - [Install Snapshots Locally without tests/signing](#install-snapshots-locally-without-testssigning)
   - [Run/debug tests in your IDE](#rundebug-tests-in-your-ide)
@@ -13,20 +12,11 @@
 
 # Testing
 
-## Setup a local DynamoDB server
-To test the DynamoDB data source we depend on a [local DynamoDB](http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html) server. You must manually download the local DynamoDB server and start with:
-
-```bash
-# Start a local DynamoDB server process that listens on port 8000.
-java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -inMemory
-```
-
-
 ## Run Tests
 Run tests as usual from the command-line with maven:
 
 ```bash
-mvn test
+mvn integration-test
 ```
 
 ## Install Snapshots Locally without tests/signing
